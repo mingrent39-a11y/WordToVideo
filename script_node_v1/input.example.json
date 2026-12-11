@@ -1,0 +1,18 @@
+{
+  "script_outline": "上午，Noah 在教室里把自己的猫画藏在身后，请门外的 Amy 根据提示猜画里是什么。Noah 说：“It has whiskers.” Amy 在门外回答：“Is it a cat?” Noah 翻过画纸确认她猜对了，画仍留在 Noah 手里。第二天，两人在同一间教室把这张画贴到墙上。",
+  "characters": [
+    { "id": "noah", "appearance": "棕色短发、圆脸、穿浅蓝色条纹短袖的男孩" },
+    { "id": "amy", "appearance": "齐肩黑直发配红色发卡、穿米白针织开衫的女孩" }
+  ],
+  "locations": [
+    { "id": "classroom", "name": "小学教室", "is_primary": true }
+  ],
+  "locked_dialogue": [
+    { "speaker": "noah", "line": "It has whiskers." },
+    { "speaker": "amy", "line": "Is it a cat?" }
+  ],
+  "target_duration_range": {
+    "min_sec": 40,
+    "max_sec": 60
+  }
+}

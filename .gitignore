@@ -1,0 +1,8 @@
+.DS_Store
+.env
+node_modules/
+workflow-data/
+workflow-run-*/
+run-*/
+runs/
+*.local.json

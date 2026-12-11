@@ -1,0 +1,14 @@
+{
+  "name": "outline-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./node.mjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "web": "node server.mjs"
+  }
+}

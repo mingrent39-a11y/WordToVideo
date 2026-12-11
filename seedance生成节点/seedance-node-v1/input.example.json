@@ -1,0 +1,46 @@
+{
+  "shot_spec": {
+    "scene_layout": "教室讲台与黑板在画左，中排课桌在画右，角落静置一只足球",
+    "camera_movement": "固定机位，中景稳定拍摄",
+    "shot": {
+      "duration_seconds": 6,
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        },
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        }
+      ],
+      "action_sequence": [
+        {
+          "start_seconds": 0,
+          "end_seconds": 2,
+          "action": "Mike 身体前倾举手望向讲台开口提问",
+          "speaker": "mike",
+          "line": "What's he like?",
+          "props": ""
+        },
+        {
+          "start_seconds": 2,
+          "end_seconds": 6,
+          "action": "Miss White 抱稳英语课本，抬手比划身高并屈臂展示力量，微笑回答",
+          "speaker": "miss_white",
+          "line": "He's tall and strong.",
+          "props": "英语课本抱在 Miss White 胸前"
+        }
+      ],
+      "continuity_locks": [
+        "画面中仅出现 Miss White 与 Mike 两位具名角色及背景同学，人数与外观保持不变",
+        "英语课本始终由 Miss White 持有，不穿模不消失",
+        "全程一镜到底，无切镜"
+      ]
+    }
+  },
+  "reference_frames": {
+    "first_frame": "./frames/first.png",
+    "last_frame": "./frames/last.png"
+  }
+}

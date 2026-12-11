@@ -1,0 +1,25 @@
+{
+  "style": "3d_animation",
+  "style_name": "3d动漫风",
+  "locations": {
+    "图书馆": "library",
+    "教室": "classroom",
+    "操场": "playground",
+    "足球场": "soccer_field",
+    "篮球场": "basketball_court",
+    "公园": "park",
+    "实验室": "laboratory",
+    "教学楼走廊": "corridor",
+    "舞台": "stage",
+    "餐厅": "canteen",
+    "客厅": "living_room"
+  },
+  "scenes": {
+    "客厅": {
+      "front": "15cd817f-344d-41f6-a9a8-733823e7ccfd.png",
+      "back": "a9e3564e-0023-43fb-8003-fec3c93d20df.png",
+      "left": "a01c5fbf-3648-4080-8b89-09e90cc5c1e6.png",
+      "right": "c2499910-1521-445c-9c5d-cc63cd3063e1.png"
+    }
+  }
+}

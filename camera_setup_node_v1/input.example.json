@@ -1,0 +1,104 @@
+{
+  "visual_style": {
+    "label": "温暖手绘2D教材插画风",
+    "details": "柔和线条、低饱和暖色调、自然日光"
+  },
+  "scene_views_by_location": {
+    "track": [
+      {
+        "id": "track-start",
+        "angle": "机位在起跑端，平视，顺跑道向前拍",
+        "image": "frames/track-start.png",
+        "adjacent_view_ids": ["track-stands", "track-infield"]
+      },
+      {
+        "id": "track-stands",
+        "angle": "机位在看台一侧，平视，沿跑道斜向终点拍",
+        "image": "frames/track-stands.png",
+        "adjacent_view_ids": ["track-start", "track-finish"]
+      },
+      {
+        "id": "track-finish",
+        "angle": "机位在终点端，平视，逆跑道向起点拍",
+        "image": "frames/track-finish.png",
+        "adjacent_view_ids": ["track-stands", "track-infield"]
+      },
+      {
+        "id": "track-infield",
+        "angle": "机位在内场靠近跑道的一侧，平视，朝看台方向拍",
+        "image": "frames/track-infield.png",
+        "adjacent_view_ids": ["track-start", "track-finish"]
+      }
+    ]
+  },
+  "storyboard_shot": {
+    "shot_id": "relay-01",
+    "opening_camera": {
+      "location_id": "track",
+      "reference_view_id": "track-stands",
+      "angle": "机位在跑道外侧靠近助跑区，以接近人物胸口的高度平视，沿跑道斜向前方拍摄。",
+      "shot_size": "全景，取到助跑区和跨栏区之间的完整跑道。",
+      "composition": "同一道跑道从画面左下方延伸到右侧中景，左侧近处留出站位和助跑空间，右侧中景保持跑道净空供放置跨栏。"
+    },
+    "first_frame": {
+      "frame_layout": "男孩在跨栏前方的同一道跑道内，两者之间留有助跑距离。",
+      "characters": [
+        {
+          "id": "boy_brown",
+          "state": "面向跨栏，上身微向前，仍在跨栏前方跑道上。"
+        }
+      ],
+      "props": [
+        {
+          "item": "跨栏",
+          "appearance": "",
+          "state": "一个跨栏横在男孩正前方的同一道跑道上。"
+        }
+      ]
+    },
+    "shot_spec": {
+      "camera_movement": "镜头跟随棕发男孩向前移动，连续拍摄",
+      "scene_layout": "跑道上有一个跨栏，棕发男孩从跨栏前方跑来",
+      "shot": {
+        "action_sequence": [
+          {
+            "start_seconds": 0,
+            "end_seconds": 2,
+            "action": "棕发男孩跑近第一个跨栏",
+            "speaker": "",
+            "line": "",
+            "props": "第一个跨栏"
+          },
+          {
+            "start_seconds": 2,
+            "end_seconds": 4,
+            "action": "棕发男孩跨过第一个跨栏",
+            "speaker": "",
+            "line": "",
+            "props": "第一个跨栏"
+          },
+          {
+            "start_seconds": 4,
+            "end_seconds": 6,
+            "action": "棕发男孩继续向前跑",
+            "speaker": "",
+            "line": "",
+            "props": ""
+          }
+        ],
+        "continuity_locks": [
+          "始终只有一名男孩和一个跨栏",
+          "人物与跨栏不穿模",
+          "全程连续，无切镜"
+        ],
+        "duration_seconds": 6,
+        "characters": [
+          {
+            "id": "boy_brown",
+            "appearance": "棕发男孩"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "session_id": "outline-e2c75d38",
+  "outline": {
+    "meta": {
+      "title_zh": "我们的新同学"
+    },
+    "direction": {
+      "visual_style": {
+        "status": "confirmed",
+        "label": "明亮卡通动画",
+        "details": "高饱和明亮配色，课堂以暖阳黄、天蓝与校服红为主色调；干净圆润的描边、色块平涂加柔和渐层阴影，材质简洁不写实；人物表情与手势适度夸张——眉毛、眼睛和嘴巴变化幅度加大，惊讶时眼睛放大、兴奋时身体前倾幅度明显，动作带轻微弹性与蓄力回弹；笑点靠小动作放大（铅笔脱手、椅子轻响、足球在脚背弹跳）呈现，整体是活泼、喜剧感强的少儿卡通质感。"
+      }
+    },
+    "characters": {
+      "items": [
+        {
+          "id": "ms_white",
+          "name": "Miss White",
+          "role": "本班英语老师，课堂的组织者与信息发布者",
+          "appearance": "三十岁上下的女英语老师，栗色齐肩微卷发，米色针织开衫配白衬衫和深灰及膝裙"
+        },
+        {
+          "id": "mike",
+          "name": "Mike",
+          "role": "班上男生，好奇心强，最先追问新同学的情况",
+          "appearance": "十一岁短发男孩，深蓝色校服外套配白衬衫和卡其长裤"
+        },
+        {
+          "id": "zhang_peng",
+          "name": "Zhang Peng",
+          "role": "班上男生，校足球队队员，热心爽快，本轮从打听球技到主动承担帮助新同学",
+          "appearance": "十一岁高壮男孩，黑色短立发，红色运动校服配深蓝运动裤和草绿碎钉球鞋"
+        }
+      ]
+    },
+    "locations": {
+      "items": [
+        {
+          "id": "classroom",
+          "name": "明亮的英语教室",
+          "is_primary": true,
+          "time_of_day": "上午第一节课后，阳光斜照进窗的晴朗白天",
+          "visual_detail": "小学三排浅木色双人课桌，桌面摆着铅笔盒与摊开的课本；正前方绿色黑板槽里放着彩色粉笔与板擦，后墙黑板报贴满学生英语手抄报和剪纸字母；左侧墙上挂着一张大幅世界地图，澳大利亚位置被一颗红色图钉标出；右侧一整排玻璃窗，窗外是操场边的绿树、旗杆与远处红色跑道；地面为浅灰水磨石，天花板吊两盏白罩日光灯，前门旁有木质图书角与一排矮书架。"
+        }
+      ]
+    },
+    "props": {
+      "items": [
+        {
+          "id": "empty_desk",
+          "name": "靠窗的空课桌",
+          "appearance": "中排靠窗的一张干净空课桌",
+          "visual_detail": "浅木色双人课桌，桌面空无一物，只有一个透明塑料笔筒和贴纸痕迹，配套木椅整齐推入桌下，桌面隐约反着窗光",
+          "placement": "in_scene",
+          "location_id": "classroom",
+          "needs_reference_image": false
+        },
+        {
+          "id": "world_map",
+          "name": "教室墙上的世界地图",
+          "appearance": "大幅彩色世界地图，澳大利亚位置钉着一颗红色图钉",
+          "visual_detail": "浅米色底色的英语版世界地图，海洋为淡蓝，陆块分色，澳洲板块被红色马克笔圈出并钉有一颗亮红图钉，纸边略卷，用四条胶带固定在墙上",
+          "placement": "in_scene",
+          "location_id": "classroom",
+          "needs_reference_image": true
+        },
+        {
+          "id": "english_textbook",
+          "name": "英语课本",
+          "appearance": "浅蓝色封面英语课本，封面印着小男孩踢球的插画",
+          "visual_detail": "A5开本浅蓝封面课本，封面右下有卡通足球插画，书角略微卷起，书页间夹着一张黄色便利贴，Miss White 手持时夹在左臂与胸前",
+          "placement": "held_by_character",
+          "location_id": "classroom",
+          "needs_reference_image": false
+        },
+        {
+          "id": "football",
+          "name": "Zhang Peng 的足球",
+          "appearance": "黑白五边形拼接的训练用足球，表面带点磨损",
+          "visual_detail": "标准五号黑白拼接足球，皮面有细密磨痕和几处擦不掉的灰印，气门嘴旁贴着一小块蓝色胶布，Zhang Peng 坐着时用脚踩着它轻轻转",
+          "placement": "held_by_character",
+          "location_id": "classroom",
+          "needs_reference_image": true
+        }
+      ]
+    },
+    "story_beats": {
+      "items": [
+        {
+          "beat_id": "B1",
+          "visual_action": "上课铃余音未散，学生们陆续坐回座位，两名背景男生还在互相扔橡皮，被前排同学一拉赶紧坐正。Miss White 把英语课本放在讲台上，抬手示意全班安静，脸上带着笑意。学生们齐刷刷抬头看她，Mike 把转着的铅笔停下，笔差点从指间滑掉，他慌忙接住。"
+        },
+        {
+          "beat_id": "B2",
+          "visual_action": "Miss White 转身用粉笔在世界地图的澳洲板块外画了个小圈，回身在黑板上写下 “Oliver”。她说话刻意放慢，眼睛扫过全班。靠窗那张空课桌空着，阳光正好落在桌面上。Mike 顺着老师的目光看向那张空桌，眉毛高高挑起，眼睛睁大，随即坐直身体，把铅笔举了起来。"
+        },
+        {
+          "beat_id": "B3",
+          "visual_action": "Miss White 用手在自己头顶上方比了比“很高”，又握拳比了一下手臂，笑着回答。后排的 Zhang Peng 听到“足球”两个字立刻坐直，脚下的足球被他踩住不再转，上身往前探；等老师点头，他眉毛一扬，右手握拳在桌面上轻轻一拍，木椅发出轻微响声，他转头跟同桌交换了一个夸张的兴奋眼神，几名背景同学也跟着笑起来。"
+        },
+        {
+          "beat_id": "B4",
+          "visual_action": "Zhang Peng 一下坐不住，双手撑在桌面上一拍，脚把足球勾到脚背颠了一下，笑得露出牙，扭头冲前面的同学比了个“加一”的手势。Miss White 看着他这股劲头也笑出声，抬手让他先坐下，他赶紧收住笑，端正坐好，脚却还偷偷踩着球。"
+        },
+        {
+          "beat_id": "B5",
+          "visual_action": "Miss White 笑容收了收，语气变得温和，指了指自己的嘴，表示 Oliver 还不会说中文。她侧过身，目光落在 Zhang Peng 身上，微微点头等他回答。教室里安静了半秒，Zhang Peng 先是愣了一下，随即挺起胸口，右手拍了一下自己的胸膛，又指了指自己再指了指那张空课桌，回答得干脆响亮；旁边 Mike 转头看着他笑，几个背景同学小声“哇”了一下，阳光从窗口移到那张空桌上。"
+        }
+      ]
+    }
+  },
+  "location_ids": [
+    "classroom"
+  ]
+}

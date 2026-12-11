@@ -1,0 +1,91 @@
+{
+  "camera_base_image": "frames/track-fixed.png",
+  "visual_style": {
+    "label": "温暖手绘2D教材插画风",
+    "details": "柔和线条、低饱和暖色调、自然日光"
+  },
+  "character_images": {
+    "boy_brown": {
+      "id": "boy_brown",
+      "appearance": "棕色短发男孩，深绿色运动衫、灰色短裤和白色跑鞋",
+      "images": ["frames/boy-brown.png"]
+    }
+  },
+  "prop_images": {},
+  "shot_id": "relay-01",
+  "first_frame": {
+    "frame_layout": "画面左侧的男孩和右侧的跨栏在同一道内，中间留一段助跑距离。",
+    "characters": [
+      {
+        "id": "boy_brown",
+        "state": "面向画面右侧的跨栏，上身微倾，前后脚着地。"
+      }
+    ],
+    "props": [
+      {
+        "item": "跨栏",
+        "appearance": "黄色横杆",
+        "state": "一个跨栏横跨男孩所在跑道，两只底脚着地。"
+      }
+    ]
+  },
+  "storyboard_shot": {
+    "shot_id": "relay-01",
+    "first_frame": {
+      "frame_layout": "画面左侧的男孩和右侧的跨栏在同一道内，中间留一段助跑距离。",
+      "characters": [
+        {
+          "id": "boy_brown",
+          "state": "面向画面右侧的跨栏，上身微倾，前后脚着地。"
+        }
+      ],
+      "props": [
+        {
+          "item": "跨栏",
+          "appearance": "黄色横杆",
+          "state": "一个跨栏横跨男孩所在跑道，两只底脚着地。"
+        }
+      ]
+    },
+    "shot_spec": {
+      "camera_movement": "镜头跟随男孩沿跑道向前移动，连续拍摄。",
+      "scene_layout": "一条校园跑道上有一个跨栏，男孩从跨栏前方跑来。",
+      "shot": {
+        "action_sequence": [
+          {
+            "start_seconds": 0,
+            "end_seconds": 2,
+            "action": "棕发男孩跑近跨栏。",
+            "speaker": "",
+            "line": "",
+            "props": "一个黄色跨栏"
+          },
+          {
+            "start_seconds": 2,
+            "end_seconds": 4,
+            "action": "棕发男孩跨过跨栏。",
+            "speaker": "",
+            "line": "",
+            "props": "一个黄色跨栏"
+          },
+          {
+            "start_seconds": 4,
+            "end_seconds": 6,
+            "action": "棕发男孩继续沿跑道向前。",
+            "speaker": "",
+            "line": "",
+            "props": ""
+          }
+        ],
+        "continuity_locks": ["始终只有一名男孩和一个跨栏。", "全程连续，无切镜。"],
+        "duration_seconds": 6,
+        "characters": [
+          {
+            "id": "boy_brown",
+            "appearance": "棕色短发男孩，深绿色运动衫、灰色短裤和白色跑鞋。"
+          }
+        ]
+      }
+    }
+  }
+}

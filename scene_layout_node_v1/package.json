@@ -1,0 +1,19 @@
+{
+  "name": "scene-layout-node",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./node.mjs",
+    "./build": "./build.mjs",
+    "./geometry": "./geometry.mjs",
+    "./manifest": "./from_layout.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "example": "node cli.mjs"
+  }
+}

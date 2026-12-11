@@ -1,0 +1,40 @@
+{
+  "shots": [
+    {
+      "shot_id": "s1_sh01",
+      "source_action_indices": [0, 1, 2],
+      "grouping_reason": "助跑呐喊、跨越和继续奔跑是同一人物沿直跑道连续完成的连贯动作，平行跟拍即可一镜交代清楚。",
+      "transition_to_next": "scene_end",
+      "camera_change": "establish",
+      "opening_camera": {
+        "location_id": "school_track",
+        "position": { "x": 4.0, "y": 1.2, "z": 1.5 },
+        "yaw_deg": 90,
+        "pitch_deg": 0,
+        "fov_deg": 62,
+        "shot_size": "全景",
+        "angle": "机位在跑道外侧靠近助跑区，以接近人物胸口的高度平视，沿跑道斜向前方拍摄。",
+        "empty_composition": "同一道跑道从画面左下方延伸到右侧中景，左侧近处留出站位和助跑空间，右侧中景保持跑道净空供放置跨栏。"
+      },
+      "first_frame": {
+        "frame_layout": "男孩位于画左助跑区跑道内，跨栏位于画右中景的同一道跑道上，两者之间留有助跑距离。",
+        "characters": [{ "id": "boy_brown", "state": "面向跨栏，上身微向前倾，双脚处于起跑助跑姿态。" }],
+        "props": [{ "item": "跨栏", "appearance": "", "state": "一个跨栏横在男孩正前方的同一道跑道上。" }]
+      },
+      "shot_spec": {
+        "scene_layout": "跑道从画左延伸至画右，画右中景放置一个跨栏，棕发男孩在画左跑道助跑区准备向前跑。",
+        "camera_movement": "镜头在跑道外侧随棕发男孩向右平行跟拍，跨越落地后平稳停住。",
+        "shot": {
+          "duration_seconds": 6,
+          "characters": [{ "id": "boy_brown", "appearance": "棕发男孩" }],
+          "action_sequence": [
+            { "start_seconds": 0, "end_seconds": 2, "action": "棕发男孩跑近第一个跨栏并向前挥拳呐喊", "speaker": "boy_brown", "line": "Go!", "props": "第一个跨栏" },
+            { "start_seconds": 2, "end_seconds": 4, "action": "棕发男孩跨过第一个跨栏", "speaker": "", "line": "", "props": "第一个跨栏" },
+            { "start_seconds": 4, "end_seconds": 6, "action": "棕发男孩继续向前跑", "speaker": "", "line": "", "props": "" }
+          ],
+          "continuity_locks": ["始终只有一名棕发男孩和一个跨栏", "人物跨越时与跨栏不穿模", "全程一镜到底，无切镜"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英语课文剧本大纲交互工作台 · Outline Node v1</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      height: 56px;
+      padding: 0 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .brand-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    button:hover:not(:disabled) {
+      border-color: #cbd5e1;
+      background: var(--surface-soft);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 500;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-success {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      font-weight: 500;
+    }
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Pane */
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .pane-left {
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .pane-right {
+      background: var(--bg);
+    }
+    .pane-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .pane-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pane-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    /* Start Form */
+    .start-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .start-card h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .start-card p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .start-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 10px;
+    }
+
+    /* Chat Stream */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 94%;
+    }
+    .msg-user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+    .msg-assistant {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+    .msg-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .bubble {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-user .bubble {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-assistant .bubble {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+    .selected-chip {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .notice-box {
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+    .change-box {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Quick Option Groups */
+    .options-panel {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .option-group {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .option-group-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .option-group-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .option-card {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .option-card:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+    .option-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .option-card.selected .option-label::after {
+      content: "✓ 已选";
+      font-size: 11px;
+      color: var(--primary);
+    }
+    .option-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Composer */
+    .composer {
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .composer-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .composer textarea {
+      min-height: 44px;
+      max-height: 120px;
+      resize: none;
+    }
+    .status-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 18px;
+    }
+    .error-banner {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* Right Pane: Live Draft */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-pending { background: #f1f5f9; color: #475569; }
+    .badge-proposed { background: var(--amber-soft); color: var(--amber); }
+    .badge-confirmed { background: var(--green-soft); color: var(--green); }
+    .badge-original { background: var(--green-soft); color: var(--green); }
+    .badge-added { background: var(--primary-soft); color: var(--primary); }
+    .badge-stage { background: var(--purple-soft); color: var(--purple); }
+
+    .draft-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card.highlight {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      animation: flashHighlight 1.6s ease;
+    }
+    @keyframes flashHighlight {
+      0% { background-color: #eff6ff; }
+      100% { background-color: #ffffff; }
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sub-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .sub-box.highlight {
+      border-color: var(--primary);
+      background: #f0f7ff;
+    }
+    .sub-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .sub-box-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .sub-box-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .char-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .char-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    .props-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .prop-tag {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .beat-item {
+      border-left: 3px solid var(--primary);
+      background: var(--surface-soft);
+      border-radius: 0 10px 10px 0;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .beat-item:last-child { margin-bottom: 0; }
+    .beat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .beat-action {
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+    .beat-camera {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .dlg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dlg-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .dlg-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .dlg-speaker { font-weight: 700; color: #1e293b; }
+    .dlg-en { font-weight: 600; color: #0f172a; }
+    .dlg-zh { font-size: 12px; color: var(--text-muted); }
+
+    .empty-state {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 36px;
+      gap: 8px;
+    }
+    .empty-state strong { color: var(--text); font-size: 15px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 99;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: min(760px, 100%);
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      font-size: 12.5px;
+    }
+    pre.code-block {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; overflow-y: auto; }
+      body { height: auto; overflow: auto; }
+      .kv-grid, .char-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>英语课文剧本大纲交互工作台</span>
+      <span class="brand-tag">方案 B · 双步分离</span>
+    </div>
+    <div class="header-actions">
+      <button id="btnReset" title="清空当前会话并重新输入课文">新建会话</button>
+      <button id="btnExport" disabled>导出 script_input.json</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 左侧：对话引导 + 快捷选项 -->
+    <section class="pane pane-left">
+      <div class="pane-header">
+        <div class="pane-title">
+          <span>导演交互对话</span>
+          <span id="turnBadge" class="badge badge-pending">未开始</span>
+        </div>
+        <span id="stageBadge" class="badge badge-stage">等待课文</span>
+      </div>
+
+      <div class="pane-body" id="leftBody">
+        <div id="errorBanner" class="error-banner"></div>
+
+        <!-- 首轮启动卡片 -->
+        <div id="startCard" class="start-card">
+          <h2>输入英语课文，立即生成初稿大纲</h2>
+          <p>
+            适配约 60 词、3~4 个角色的英语教学课文。首轮即自动提取原文必留句并拟定人物与 1~2 分钟语境初稿，再通过快捷选项与你一起敲定画风、镜头感与大致时长范围。
+          </p>
+          <label class="field-label" for="sourceTextInput">原英语课文（英文原文）</label>
+          <textarea id="sourceTextInput" rows="6" placeholder="粘贴一段约 60 词的英语课文..."></textarea>
+
+          <label class="field-label" for="initialNoteInput" style="margin-top: 12px;">首轮补充偏好（可选，例如：想要温暖3D动画风、节奏偏轻松）</label>
+          <input id="initialNoteInput" type="text" placeholder="留空也可，AI 会通过快捷选项一步步引导" />
+
+          <div class="start-actions">
+            <button id="btnLoadExample" type="button">载入 60 词示例课文</button>
+            <button id="btnStart" type="button" class="btn-primary">开始生成大纲初稿</button>
+          </div>
+        </div>
+
+        <!-- 对话流 -->
+        <div id="chatStream" class="chat-list" style="display: none;"></div>
+
+        <!-- 当前轮次快捷选项按钮组 -->
+        <div id="optionsPanel" class="options-panel" style="display: none;"></div>
+      </div>
+
+      <div class="composer" id="composer" style="display: none;">
+        <div class="status-line">
+          <span id="selectionHint">可点选上方快捷按钮，或直接输入修改意见</span>
+          <span id="loadingText"></span>
+        </div>
+        <div class="composer-row">
+          <textarea id="userInput" rows="2" placeholder="点选上方快捷按钮，或直接打字告诉我你的想法..."></textarea>
+          <button id="btnSend" class="btn-primary" type="button">发送</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：实时剧本大纲草稿 -->
+    <section class="pane pane-right">
+      <div class="pane-header">
+        <div class="pane-title">
+          <span>实时剧本大纲草稿</span>
+          <span id="preserveBadge" class="badge badge-pending" style="display: none;"></span>
+        </div>
+        <span id="savedDirText" style="font-size: 11.5px; color: var(--text-muted);"></span>
+      </div>
+
+      <div class="pane-body" id="rightBody">
+        <div id="emptyDraft" class="empty-state">
+          <strong>右侧将实时呈现剧本大纲草稿</strong>
+          <span>输入英语课文后，这里会立刻展示 100% 保留的原句、人物视觉锚点、导演设定与起承转合剧情节拍；每轮对话后自动更新并高亮变动区块。</span>
+        </div>
+        <div id="draftContent" class="draft-stack" style="display: none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 导出预览弹窗 -->
+  <div id="exportModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <span>下游 script_node_v1 标准输入预览（script_input.json）</span>
+        <div style="display: flex; gap: 8px;">
+          <button id="btnCopyExport" class="btn-primary">复制 JSON</button>
+          <button id="btnDownloadExport">下载文件</button>
+          <button id="btnCloseModal">关闭</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p id="exportSavedHint" style="margin: 0 0 10px; color: var(--green); font-weight: 500;"></p>
+        <pre id="exportJsonPreview" class="code-block"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      session: null,
+      latestResult: null,
+      messages: [],
+      selectedMap: new Map(), // group_id -> Map(option_id -> optionObj)
+      busy: false,
+      lastExport: null,
+    };
+
+    const $ = id => document.getElementById(id);
+
+    const STAGE_LABELS = {
+      init: '等待课文',
+      collecting_direction: '定调中（画风/时长）',
+      refining_outline: '打磨中（镜头/初稿）',
+      ready_to_confirm: '待最终确认',
+      confirmed: '已定稿 ✓',
+    };
+
+    const STATUS_LABELS = {
+      pending: ['待定', 'badge-pending'],
+      proposed: ['AI暂拟', 'badge-proposed'],
+      confirmed: ['已确认', 'badge-confirmed'],
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    function statusBadgeHtml(status) {
+      const [label, cls] = STATUS_LABELS[status] || ['未知', 'badge-pending'];
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function showError(msg) {
+      const el = $('errorBanner');
+      if (!msg) {
+        el.style.display = 'none';
+        el.textContent = '';
+        return;
+      }
+      el.textContent = '出错了：' + msg;
+      el.style.display = 'block';
+    }
+
+    function setBusy(busy, label = '') {
+      state.busy = busy;
+      $('btnStart').disabled = busy;
+      $('btnSend').disabled = busy;
+      $('btnLoadExample').disabled = busy;
+      $('loadingText').textContent = busy ? (label || 'Step 1 更新大纲 → 护栏校验 → Step 2 生成引导...') : '';
+    }
+
+    function getSelectedOptionsArray() {
+      const list = [];
+      for (const [groupId, optMap] of state.selectedMap.entries()) {
+        for (const opt of optMap.values()) {
+          list.push({
+            group_id: groupId,
+            option_id: opt.option_id,
+            label: opt.label,
+            payload: opt.payload,
+          });
+        }
+      }
+      return list;
+    }
+
+    function updateSelectionHint() {
+      const count = getSelectedOptionsArray().length;
+      if (state.latestResult?.stage === 'confirmed') {
+        $('selectionHint').textContent = '大纲已定稿，如需继续修改仍可直接打字提出，或点击右上角导出。';
+        return;
+      }
+      $('selectionHint').textContent = count > 0
+        ? `已选 ${count} 项快捷按钮，可直接点「发送」或补充文字后一起提交`
+        : '点选上方快捷按钮（支持多组一起选），或直接输入想法';
+    }
+
+    function renderChat() {
+      const stream = $('chatStream');
+      stream.innerHTML = state.messages.map(m => {
+        if (m.role === 'user') {
+          const chips = (m.selected_options || [])
+            .map(o => `<span class="selected-chip">${escapeHtml(o.label)}</span>`)
+            .join('');
+          return `
+            <div class="msg msg-user">
+              <div class="msg-meta">你 · 第 ${m.turn} 轮</div>
+              <div class="bubble">
+                ${chips ? `<div class="selected-chips">${chips}</div>` : ''}
+                ${escapeHtml(m.text || (chips ? '' : '（提交英语课文）'))}
+              </div>
+            </div>`;
+        }
+        const changeHtml = m.change_summary
+          ? `<div class="change-box">✓ 已同步大纲：${escapeHtml(m.change_summary)}</div>` : '';
+        const guardHtml = (m.guardrail_notes || []).length
+          ? `<div class="notice-box">提示：${m.guardrail_notes.map(escapeHtml).join('；')}</div>` : '';
+        return `
+          <div class="msg msg-assistant">
+            <div class="msg-meta">导演搭档 · 第 ${m.turn} 轮</div>
+            <div class="bubble">${escapeHtml(m.reply)}</div>
+            ${changeHtml}
+            ${guardHtml}
+          </div>`;
+      }).join('');
+    }
+
+    function renderOptionGroups() {
+      const panel = $('optionsPanel');
+      const groups = state.latestResult?.option_groups || [];
+      if (!groups.length) {
+        panel.style.display = 'none';
+        panel.innerHTML = '';
+        return;
+      }
+      panel.style.display = 'flex';
+      panel.innerHTML = groups.map(group => {
+        const selectedForGroup = state.selectedMap.get(group.group_id) || new Map();
+        const cardsHtml = group.options.map(opt => {
+          const isSel = selectedForGroup.has(opt.option_id);
+          return `
+            <button type="button" class="option-card ${isSel ? 'selected' : ''}"
+              data-group="${escapeHtml(group.group_id)}"
+              data-opt="${escapeHtml(opt.option_id)}">
+              <div class="option-label">${escapeHtml(opt.label)}</div>
+              <div class="option-desc">${escapeHtml(opt.description)}</div>
+            </button>`;
+        }).join('');
+        return `
+          <div class="option-group">
+            <div class="option-group-title">
+              <span>${escapeHtml(group.title)}</span>
+              <span class="option-group-sub">${group.selection_mode === 'multiple' ? '可多选' : '单选'}${group.allow_custom ? ' · 也可下方打字自定义' : ''}</span>
+            </div>
+            <div class="option-grid">${cardsHtml}</div>
+          </div>`;
+      }).join('');
+
+      panel.querySelectorAll('.option-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.busy) return;
+          const groupId = btn.dataset.group;
+          const optId = btn.dataset.opt;
+          const group = groups.find(g => g.group_id === groupId);
+          const opt = group?.options.find(o => o.option_id === optId);
+          if (!group || !opt) return;
+
+          if (!state.selectedMap.has(groupId)) state.selectedMap.set(groupId, new Map());
+          const map = state.selectedMap.get(groupId);
+          if (map.has(optId)) {
+            map.delete(optId);
+          } else {
+            if (group.selection_mode !== 'multiple') map.clear();
+            map.set(optId, opt);
+          }
+          renderOptionGroups();
+          updateSelectionHint();
+        });
+      });
+    }
+
+    function isSectionHighlighted(sectionKey) {
+      const changed = state.latestResult?.changed_fields || [];
+      const hints = state.latestResult?.ui_hints?.highlight_sections || [];
+      const all = [...changed, ...hints];
+      return all.some(item => item === sectionKey || item.startsWith(sectionKey + '.'));
+    }
+
+    function renderDraft() {
+      const res = state.latestResult;
+      if (!res?.draft_outline) {
+        $('emptyDraft').style.display = 'flex';
+        $('draftContent').style.display = 'none';
+        $('preserveBadge').style.display = 'none';
+        $('btnExport').disabled = true;
+        return;
+      }
+
+      const d = res.draft_outline;
+      const dir = d.direction;
+      const sum = d.dialogue_summary;
+
+      $('emptyDraft').style.display = 'none';
+      $('draftContent').style.display = 'flex';
+      $('btnExport').disabled = false;
+      $('btnExport').className = res.stage === 'confirmed' ? 'btn-success' : '';
+
+      $('turnBadge').textContent = `第 ${res.turn_number} 轮`;
+      $('stageBadge').textContent = STAGE_LABELS[res.stage] || res.stage;
+
+      const preserveBadge = $('preserveBadge');
+      preserveBadge.style.display = 'inline-flex';
+      preserveBadge.className = 'badge ' + (sum.all_original_preserved ? 'badge-confirmed' : 'badge-pending');
+      preserveBadge.textContent = `原文 ${sum.original_line_count} 句 100% 保留 · 新增 ${sum.added_line_count} 句`;
+
+      const nameById = Object.fromEntries((d.characters.items || []).map(ch => [ch.id, ch.name]));
+      const charsHtml = d.characters.items.map(ch => `
+        <div class="char-card">
+          <div class="char-name">
+            <span>${escapeHtml(ch.name)}</span>
+            <span style="font-size:11.5px; font-weight:500; color:var(--text-muted);">${escapeHtml(ch.id)} · ${escapeHtml(ch.role)}</span>
+          </div>
+          <div><strong>性格：</strong>${escapeHtml(ch.personality)}</div>
+          <div style="margin-top:3px;"><strong>外观：</strong>${escapeHtml(ch.appearance || ch.visual_anchor || '')}</div>
+          ${ch.visual_detail ? `<div style="margin-top:3px;"><strong>细节：</strong>${escapeHtml(ch.visual_detail)}</div>` : ''}
+        </div>`).join('');
+
+      const locations = d.locations?.items || [];
+      const locsHtml = locations.map(loc => `
+        <div style="font-size:13px; line-height:1.55; margin-bottom:8px;">
+          <strong>${escapeHtml(loc.name)}</strong>
+          <span style="font-size:11.5px; color:var(--text-muted);">（${escapeHtml(loc.id)}${loc.is_primary ? ' · 主场景' : ''}）</span>
+          <div style="color:var(--text-muted);">${escapeHtml(loc.time_of_day || '')}</div>
+          <div>${escapeHtml(loc.visual_detail || '')}</div>
+        </div>`).join('');
+
+      const propsHtml = (d.props?.items || [])
+        .map(p => `<span class="prop-tag" title="${escapeHtml(p.appearance || '')}">${escapeHtml(p.name)}${p.needs_reference_image ? ' · 需参考图' : ''}</span>`)
+        .join('');
+
+      const beatsHtml = d.story_beats.items.map((beat, idx) => {
+        const dlgs = (beat.dialogues || []).map(dlg => {
+          const isOrig = dlg.source_type === 'original';
+          const tag = isOrig
+            ? `<span class="badge badge-original">原文必留 ${escapeHtml(dlg.original_line_id || '')}</span>`
+            : `<span class="badge badge-added">新增衔接</span>`;
+          const speakerLabel = nameById[dlg.speaker] || dlg.speaker;
+          return `
+            <div class="dlg-row">
+              <div class="dlg-top">
+                <span class="dlg-speaker">${escapeHtml(speakerLabel)} <span style="font-weight:400; color:var(--text-muted);">(${escapeHtml(dlg.speaker)})</span></span>
+                ${tag}
+              </div>
+              <div class="dlg-en">${escapeHtml(dlg.text_en)}</div>
+              <div class="dlg-zh">${escapeHtml(dlg.text_zh)}</div>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="beat-item">
+            <div class="beat-head">
+              <span>${idx + 1}. ${escapeHtml(beat.beat_type)}（${escapeHtml(beat.beat_id)}）</span>
+              <span class="badge badge-pending">${escapeHtml(beat.mood)}</span>
+            </div>
+            <div class="beat-action">${escapeHtml(beat.visual_action)}</div>
+            ${dlgs ? `<div class="dlg-list">${dlgs}</div>` : ''}
+          </div>`;
+      }).join('');
+
+      $('draftContent').innerHTML = `
+        <div class="card ${isSectionHighlighted('meta') ? 'highlight' : ''}">
+          <div class="card-head">
+            <span class="card-title">${escapeHtml(d.meta.title_zh)} ${d.meta.title_en ? `· ${escapeHtml(d.meta.title_en)}` : ''}</span>
+            <span class="badge badge-pending">${d.source_material.word_count} 词英语课文</span>
+          </div>
+          <div style="font-size:13px; line-height:1.6; margin-bottom:6px;">${escapeHtml(d.meta.logline)}</div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            <strong>教学语境：</strong>${escapeHtml(d.meta.teaching_context)} &nbsp;|&nbsp;
+            <strong>受众：</strong>${escapeHtml(d.meta.target_audience)}
+          </div>
+        </div>
+
+        <div class="card ${isSectionHighlighted('direction') ? 'highlight' : ''}">
+          <div class="card-head">
+            <span class="card-title">导演与规格设定</span>
+            <span style="font-size:11.5px; color:var(--text-muted);">时长仅定弹性范围，不锁死精确秒数</span>
+          </div>
+          <div class="kv-grid">
+            <div class="sub-box ${isSectionHighlighted('direction.visual_style') ? 'highlight' : ''}">
+              <div class="sub-box-top"><span>画面风格</span>${statusBadgeHtml(dir.visual_style.status)}</div>
+              <div class="sub-box-val">${escapeHtml(dir.visual_style.label || '待定')}</div>
+              <div class="sub-box-desc">${escapeHtml(dir.visual_style.details || '等待选择或描述画风')}</div>
+            </div>
+            <div class="sub-box ${isSectionHighlighted('direction.camera_feel') ? 'highlight' : ''}">
+              <div class="sub-box-top"><span>镜头感</span>${statusBadgeHtml(dir.camera_feel.status)}</div>
+              <div class="sub-box-val">${escapeHtml(dir.camera_feel.label || '待定')}</div>
+              <div class="sub-box-desc">${escapeHtml(dir.camera_feel.details || '等待选择镜头表达风格')}</div>
+            </div>
+            <div class="sub-box ${isSectionHighlighted('direction.duration_range') ? 'highlight' : ''}">
+              <div class="sub-box-top"><span>大致时长范围</span>${statusBadgeHtml(dir.duration_range.status)}</div>
+              <div class="sub-box-val">约 ${dir.duration_range.min_sec}~${dir.duration_range.max_sec} 秒</div>
+              <div class="sub-box-desc">${escapeHtml(dir.duration_range.pacing_label || '')} · ${escapeHtml(dir.duration_range.note || '')}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ${isSectionHighlighted('characters') ? 'highlight' : ''}">
+          <div class="card-head">
+            <span class="card-title">核心角色（${d.characters.items.length} 人）</span>
+            ${statusBadgeHtml(d.characters.status)}
+          </div>
+          <div class="char-grid">${charsHtml}</div>
+        </div>
+
+        <div class="card ${isSectionHighlighted('locations') || isSectionHighlighted('setting') ? 'highlight' : ''}">
+          <div class="card-head">
+            <span class="card-title">场景地点（${locations.length}）</span>
+            ${statusBadgeHtml(d.locations?.status || 'proposed')}
+          </div>
+          ${locsHtml || '<div style="font-size:13px; color:var(--text-muted);">暂无地点</div>'}
+        </div>
+
+        <div class="card ${isSectionHighlighted('props') ? 'highlight' : ''}">
+          <div class="card-head">
+            <span class="card-title">关键道具（${d.props?.items?.length || 0}）</span>
+            ${statusBadgeHtml(d.props?.status || 'proposed')}
+          </div>
+          <div class="props-row">${propsHtml || '<span style="font-size:12px; color:var(--text-muted);">暂无道具</span>'}</div>
+        </div>
+
+        <div class="card ${isSectionHighlighted('story_beats') ? 'highlight' : ''}">
+          <div class="card-head">
+            <span class="card-title">起承转合剧情节拍与英文台词（${d.story_beats.items.length} 拍）</span>
+            ${statusBadgeHtml(d.story_beats.status)}
+          </div>
+          ${d.story_beats.adaptation_note ? `<div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">${escapeHtml(d.story_beats.adaptation_note)}</div>` : ''}
+          <div>${beatsHtml}</div>
+        </div>`;
+    }
+
+    async function loadExample() {
+      showError('');
+      try {
+        const res = await fetch('/api/example');
+        const data = await res.json();
+        $('sourceTextInput').value = data.source_text || '';
+        $('initialNoteInput').value = data.initial_user_text || '';
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    async function startSession() {
+      const sourceText = $('sourceTextInput').value.trim();
+      const initialNote = $('initialNoteInput').value.trim();
+      if (!sourceText) {
+        showError('请先粘贴一段英语课文，或点击「载入 60 词示例课文」。');
+        return;
+      }
+      showError('');
+      setBusy(true, '正在解析课文生成初稿（Step 1）并规划引导选项（Step 2）...');
+      try {
+        const resp = await fetch('/api/session/start', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ source_text: sourceText, initial_user_text: initialNote }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || '启动会话失败');
+
+        state.session = data.session;
+        state.latestResult = data;
+        state.selectedMap.clear();
+        state.messages = [
+          {
+            turn: 1,
+            role: 'user',
+            text: initialNote ? `【英语课文】\n${sourceText}\n\n【补充偏好】${initialNote}` : `【英语课文】\n${sourceText}`,
+            selected_options: [],
+          },
+          {
+            turn: 1,
+            role: 'assistant',
+            reply: data.assistant_reply,
+            change_summary: data.change_summary,
+            guardrail_notes: data.guardrail_notes,
+          },
+        ];
+
+        $('startCard').style.display = 'none';
+        $('chatStream').style.display = 'flex';
+        $('composer').style.display = 'flex';
+        $('userInput').placeholder = data.ui_hints?.input_placeholder || '点选上方快捷按钮，或直接输入想法...';
+        if (data.saved_dir) $('savedDirText').textContent = '已自动保存至本地目录';
+
+        renderChat();
+        renderOptionGroups();
+        renderDraft();
+        updateSelectionHint();
+        $('leftBody').scrollTop = $('leftBody').scrollHeight;
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function sendTurn() {
+      if (!state.session || state.busy) return;
+      const selected_options = getSelectedOptionsArray();
+      const user_text = $('userInput').value.trim();
+      if (!selected_options.length && !user_text) {
+        showError('请先点选至少一个快捷选项，或在输入框输入你的想法。');
+        return;
+      }
+      showError('');
+      const nextTurnNum = state.session.turn_count + 1;
+      state.messages.push({
+        turn: nextTurnNum,
+        role: 'user',
+        text: user_text,
+        selected_options,
+      });
+      $('userInput').value = '';
+      renderChat();
+      $('leftBody').scrollTop = $('leftBody').scrollHeight;
+
+      setBusy(true, '正在更新大纲草稿（Step 1）并生成导演引导（Step 2）...');
+      try {
+        const resp = await fetch('/api/session/turn', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            session_id: state.session.session_id,
+            turn_input: { selected_options, user_text },
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || '发送失败');
+
+        state.session = data.session;
+        state.latestResult = data;
+        state.selectedMap.clear();
+        state.messages.push({
+          turn: data.turn_number,
+          role: 'assistant',
+          reply: data.assistant_reply,
+          change_summary: data.change_summary,
+          guardrail_notes: data.guardrail_notes,
+        });
+
+        $('userInput').placeholder = data.ui_hints?.input_placeholder || '继续输入修改意见...';
+        renderChat();
+        renderOptionGroups();
+        renderDraft();
+        updateSelectionHint();
+        $('leftBody').scrollTop = $('leftBody').scrollHeight;
+      } catch (err) {
+        state.messages.pop();
+        renderChat();
+        showError(err.message);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function exportOutline() {
+      if (!state.session) return;
+      showError('');
+      try {
+        const resp = await fetch('/api/session/export', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ session_id: state.session.session_id }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || '导出失败');
+        state.lastExport = data;
+        $('exportSavedHint').textContent = `已同步保存到：${data.saved_dir}/（script_input / art_input / direction_spec / outline）`;
+        $('exportJsonPreview').textContent = JSON.stringify({
+          script_input: data.script_input,
+          art_input: data.art_input,
+          direction_spec: data.direction_spec,
+        }, null, 2);
+        $('exportModal').style.display = 'flex';
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    function resetSession() {
+      state.session = null;
+      state.latestResult = null;
+      state.messages = [];
+      state.selectedMap.clear();
+      showError('');
+      $('startCard').style.display = 'block';
+      $('chatStream').style.display = 'none';
+      $('optionsPanel').style.display = 'none';
+      $('composer').style.display = 'none';
+      $('turnBadge').textContent = '未开始';
+      $('stageBadge').textContent = '等待课文';
+      $('savedDirText').textContent = '';
+      renderDraft();
+    }
+
+    $('btnLoadExample').addEventListener('click', loadExample);
+    $('btnStart').addEventListener('click', startSession);
+    $('btnSend').addEventListener('click', sendTurn);
+    $('btnExport').addEventListener('click', exportOutline);
+    $('btnReset').addEventListener('click', resetSession);
+    $('btnCloseModal').addEventListener('click', () => { $('exportModal').style.display = 'none'; });
+    $('btnCopyExport').addEventListener('click', async () => {
+      if (!state.lastExport) return;
+      const payload = {
+        script_input: state.lastExport.script_input,
+        art_input: state.lastExport.art_input,
+        direction_spec: state.lastExport.direction_spec,
+      };
+      await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+      $('btnCopyExport').textContent = '已复制 ✓';
+      setTimeout(() => { $('btnCopyExport').textContent = '复制 JSON'; }, 1500);
+    });
+    $('btnDownloadExport').addEventListener('click', () => {
+      if (!state.lastExport) return;
+      const payload = {
+        script_input: state.lastExport.script_input,
+        art_input: state.lastExport.art_input,
+        direction_spec: state.lastExport.direction_spec,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'outline_downstream_packages.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    $('userInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendTurn();
+      }
+    });
+  </script>
+</body>
+</html>

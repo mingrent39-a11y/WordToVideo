@@ -1,0 +1,15 @@
+{
+  "name": "word-to-video",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node storyboard_workflow_v1/server.mjs",
+    "test": "node --test outline_node_v1/test.mjs script_node_v1/test.mjs action_sequence_node_v2/test.mjs scene_layout_node_v1/test.mjs scene_atlas_v1/test.mjs art_asset_node_v1/test.mjs storyboard_node_v1/test.mjs camera_setup_node_v1/test.mjs keyframe_node_v1/test.mjs shared/test.mjs storyboard_workflow_v1/test.mjs storyboard_workflow_v1/*.test.mjs \"seedance生成节点/seedance-node-v1/tests/duration.test.mjs\" && node \"seedance生成节点/seedance-node-v1/tests/run.mjs\""
+  },
+  "dependencies": {
+    "undici": "file:vendor/undici-7.25.0.tgz"
+  }
+}

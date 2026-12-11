@@ -1,0 +1,5 @@
+runs/
+frames/
+config.local.json
+.env
+node_modules/

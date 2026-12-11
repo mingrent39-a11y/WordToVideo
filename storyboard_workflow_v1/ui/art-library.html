@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美术图集 · Agent Node</title>
+  <link rel="stylesheet" href="/projects.css">
+  <link rel="stylesheet" href="/art-library.css">
+  <script src="/art-library.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><nav class="shell topbar-content" aria-label="主导航">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◇</span> Agent Node</a>
+    <a class="section-name" href="/">项目管理</a>
+    <span class="section-name" aria-current="page">美术图集</span>
+  </nav></header>
+  <main class="shell">
+    <div class="page-heading"><div><h1>美术图集</h1><p>按地点与风格浏览场景，点击视角查看原图。</p></div></div>
+    <section aria-labelledby="sceneTitle">
+      <div class="library-toolbar">
+        <h2 id="sceneTitle">场景图集</h2>
+        <label>风格 <select id="styleFilter"><option value="">全部风格</option></select></label>
+        <input id="atlasSearch" type="search" aria-label="搜索场景名称" placeholder="搜索地点或图集名称">
+      </div>
+      <p id="atlasCount" class="library-count" aria-live="polite"></p>
+      <p id="atlasMessage" role="status">正在加载场景图集…</p>
+      <button id="retryAtlas" class="secondary" type="button" hidden>重新加载</button>
+      <div id="atlasGroups" aria-busy="true"></div>
+    </section>
+  </main>
+  <template id="atlasGroup">
+    <article class="atlas-group"><div class="atlas-heading"><h3></h3><span></span></div><div class="atlas-views"></div></article>
+  </template>
+</body>
+</html>

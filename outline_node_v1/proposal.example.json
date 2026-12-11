@@ -1,0 +1,18 @@
+{
+  "status": "pending_review",
+  "script_outline": "上午，诺亚在教室里把自己的猫画藏在身后，请门外的 Amy 根据提示猜画里是什么。诺亚说：“It has whiskers.” Amy 在门外回答：“Is it a cat?” 诺亚翻过画纸确认她猜对了，画仍留在诺亚手里。第二天，两人在同一间教室把这张画贴到墙上。",
+  "review_card": {
+    "title": "门外猜猫画",
+    "beats": [
+      "上午教室内：诺亚藏起猫画隔门出题，Amy 猜出答案，画仍留在诺亚手里。",
+      "第二天教室内：两人把这张猫画一起贴到墙上。"
+    ],
+    "assumptions": [],
+    "open_choices": [
+      "如需固定诺亚或 Amy 的外观，可直接补充进 characters。",
+      "如果想在第一天增加一次猜错的小波折，可告诉我调整。"
+    ]
+  },
+  "change_summary": null,
+  "script_node_input": null
+}

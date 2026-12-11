@@ -1,0 +1,15 @@
+{
+  "name": "storyboard-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./pipeline.mjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test.mjs atlas-gallery.test.mjs seedance-mode.test.mjs seedance-duration.test.mjs seedance-fields.test.mjs",
+    "test:seedance-ui": "node --test seedance-fields.test.mjs",
+    "web": "node server.mjs"
+  }
+}

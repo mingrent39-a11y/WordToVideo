@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>视频项目 · Agent Node</title>
+  <link rel="stylesheet" href="/projects.css">
+  <script src="/projects.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◇</span> Agent Node</a>
+      <span class="section-name" aria-current="page">项目管理</span>
+      <a class="section-name" href="/art-library">美术图集</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="page-heading">
+      <div>
+        <h1>视频项目</h1>
+        <p id="projectCount" aria-live="polite" hidden></p>
+      </div>
+      <button class="primary" id="newProject" type="button"><span aria-hidden="true">＋</span> 新建项目</button>
+    </div>
+
+    <section class="project-panel" aria-label="项目列表" id="projectPanel" aria-busy="true">
+      <div class="panel-toolbar" id="projectToolbar" hidden>
+        <h2>全部项目</h2>
+        <input id="projectSearch" type="search" aria-label="按项目名称搜索" placeholder="搜索项目名称">
+      </div>
+      <p class="list-message" id="projectMessage" role="status">正在加载项目…</p>
+      <button class="secondary" id="retryProjects" type="button" hidden>重新加载</button>
+      <ul class="project-list" id="projectList" hidden></ul>
+    </section>
+  </main>
+
+  <template id="projectRow">
+    <li class="project-row">
+      <a class="project-open">
+        <span class="project-icon" aria-hidden="true"></span>
+        <strong class="project-title"></strong>
+        <span class="project-status"></span>
+        <time class="project-time"></time>
+        <span class="project-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="secondary rename-project" type="button">重命名</button>
+    </li>
+  </template>
+
+  <dialog class="name-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+    <form id="projectForm">
+      <h2 id="projectDialogTitle">新建项目</h2>
+      <label for="projectName">项目名称</label>
+      <input id="projectName" name="name" type="text" maxlength="80" placeholder="例如：校园英语短片" required autofocus>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="secondary" id="cancelProject" type="button">取消</button>
+        <button class="primary" id="submitProject" type="submit">创建并打开</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

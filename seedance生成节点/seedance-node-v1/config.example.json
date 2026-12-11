@@ -1,0 +1,20 @@
+{
+  "model": "REPLACE_WITH_ACTUAL_MODEL_ID",
+  "tasks_url": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+  "ratio": "16:9",
+  "generate_audio": true,
+  "poll_interval_ms": 5000,
+  "max_wait_ms": 900000,
+  "request_timeout_ms": 30000,
+  "download_timeout_ms": 120000,
+  "max_image_bytes": 29999999,
+  "max_request_bytes": 64000000,
+  "max_video_bytes": 500000000,
+  "output_dir": "./runs",
+  "min_duration_seconds": 4,
+  "max_duration_seconds": 15,
+  "min_image_dimension": 300,
+  "max_image_dimension": 6000,
+  "min_image_ratio": 0.4,
+  "max_image_ratio": 2.5
+}

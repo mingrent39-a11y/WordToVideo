@@ -1,0 +1,652 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-08",
+  "notes": "场景图集索引。image 路径相对 scene_atlas_v1/ 目录；status=ready 的条目才会被流水线兜底命中。styles.mjs 是风格与提示词的唯一来源，types.mjs 是场景类型与四视图契约的唯一来源。",
+  "entries": [
+    {
+      "atlas_id": "classroom@minimal_soft/derived",
+      "scene_type": "classroom",
+      "style": "minimal_soft",
+      "variant": "derived",
+      "label": "极简讲台黑板（已验收基线）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/classroom_derived",
+      "grid": "../scene_layout_node_v1/out/classroom_derived/grid.png",
+      "views": {
+        "front": {
+          "image": "../scene_layout_node_v1/out/classroom_derived/front.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "../scene_layout_node_v1/out/classroom_derived/left.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "../scene_layout_node_v1/out/classroom_derived/right.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "../scene_layout_node_v1/out/classroom_derived/back.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      }
+    },
+    {
+      "atlas_id": "classroom@minimal_soft/smoke",
+      "scene_type": "classroom",
+      "style": "minimal_soft",
+      "variant": "smoke",
+      "label": "极简教室（smoke 验收批次）",
+      "default": false,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/scene-smoke-20261207/classroom",
+      "grid": "../scene_layout_node_v1/out/scene-smoke-20261207/classroom/grid.png",
+      "views": {
+        "front": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/classroom/front.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/classroom/left.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/classroom/right.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/classroom/back.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      }
+    },
+    {
+      "atlas_id": "office@minimal_soft/company_office",
+      "scene_type": "office",
+      "style": "minimal_soft",
+      "variant": "company_office",
+      "label": "极简公司办公室（smoke 验收批次）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/scene-smoke-20261207/company_office",
+      "grid": "../scene_layout_node_v1/out/scene-smoke-20261207/company_office/grid.png",
+      "views": {
+        "front": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/company_office/front.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/company_office/left.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/company_office/right.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/company_office/back.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      }
+    },
+    {
+      "atlas_id": "playground@minimal_soft/clean",
+      "scene_type": "playground",
+      "style": "minimal_soft",
+      "variant": "clean",
+      "label": "极简学校操场（已验收基线）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/clean_playground",
+      "grid": "../scene_layout_node_v1/out/clean_playground/grid.png",
+      "views": {
+        "front": {
+          "image": "../scene_layout_node_v1/out/clean_playground/front.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "../scene_layout_node_v1/out/clean_playground/left.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "../scene_layout_node_v1/out/clean_playground/right.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "../scene_layout_node_v1/out/clean_playground/back.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      }
+    },
+    {
+      "atlas_id": "playground@minimal_soft/smoke",
+      "scene_type": "playground",
+      "style": "minimal_soft",
+      "variant": "smoke",
+      "label": "极简操场（smoke 验收批次）",
+      "default": false,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/scene-smoke-20261207/playground",
+      "grid": "../scene_layout_node_v1/out/scene-smoke-20261207/playground/grid.png",
+      "views": {
+        "front": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/playground/front.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/playground/left.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/playground/right.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "../scene_layout_node_v1/out/scene-smoke-20261207/playground/back.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      }
+    },
+    {
+      "atlas_id": "basketball_court@minimal_soft/clean",
+      "scene_type": "basketball_court",
+      "style": "minimal_soft",
+      "variant": "clean",
+      "label": "极简校园篮球场（已验收基线）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/clean_basketball",
+      "grid": "../scene_layout_node_v1/out/clean_basketball/grid.png",
+      "views": {
+        "front": {
+          "image": "../scene_layout_node_v1/out/clean_basketball/front.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "../scene_layout_node_v1/out/clean_basketball/left.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "../scene_layout_node_v1/out/clean_basketball/right.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "../scene_layout_node_v1/out/clean_basketball/back.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      }
+    },
+    {
+      "atlas_id": "park@minimal_soft/clean",
+      "scene_type": "park",
+      "style": "minimal_soft",
+      "variant": "clean",
+      "label": "极简公园长椅（已验收基线）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/clean_park",
+      "grid": "../scene_layout_node_v1/out/clean_park/grid.png",
+      "views": {
+        "front": {
+          "image": "../scene_layout_node_v1/out/clean_park/front.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "../scene_layout_node_v1/out/clean_park/left.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "../scene_layout_node_v1/out/clean_park/right.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "../scene_layout_node_v1/out/clean_park/back.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      }
+    },
+    {
+      "atlas_id": "library@3d_animation/图书馆+3d动漫风",
+      "scene_type": "library",
+      "style": "3d_animation",
+      "variant": "图书馆+3d动漫风",
+      "name": "图书馆+3d动漫风",
+      "label": "图书馆+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/01-图书馆",
+      "views": {
+        "front": {
+          "image": "images/图书馆+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/图书馆+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/图书馆+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/图书馆+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "classroom@3d_animation/教室+3d动漫风",
+      "scene_type": "classroom",
+      "style": "3d_animation",
+      "variant": "教室+3d动漫风",
+      "name": "教室+3d动漫风",
+      "label": "教室+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/02-教室",
+      "views": {
+        "front": {
+          "image": "images/教室+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/教室+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/教室+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/教室+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "playground@3d_animation/操场+3d动漫风",
+      "scene_type": "playground",
+      "style": "3d_animation",
+      "variant": "操场+3d动漫风",
+      "name": "操场+3d动漫风",
+      "label": "操场+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/03-操场",
+      "views": {
+        "front": {
+          "image": "images/操场+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/操场+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/操场+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/操场+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "soccer_field@3d_animation/足球场+3d动漫风",
+      "scene_type": "soccer_field",
+      "style": "3d_animation",
+      "variant": "足球场+3d动漫风",
+      "name": "足球场+3d动漫风",
+      "label": "足球场+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/04-足球场",
+      "views": {
+        "front": {
+          "image": "images/足球场+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/足球场+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/足球场+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/足球场+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "basketball_court@3d_animation/篮球场+3d动漫风",
+      "scene_type": "basketball_court",
+      "style": "3d_animation",
+      "variant": "篮球场+3d动漫风",
+      "name": "篮球场+3d动漫风",
+      "label": "篮球场+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/05-篮球场",
+      "views": {
+        "front": {
+          "image": "images/篮球场+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/篮球场+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/篮球场+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/篮球场+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "park@3d_animation/公园+3d动漫风",
+      "scene_type": "park",
+      "style": "3d_animation",
+      "variant": "公园+3d动漫风",
+      "name": "公园+3d动漫风",
+      "label": "公园+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/06-公园",
+      "views": {
+        "front": {
+          "image": "images/公园+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/公园+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/公园+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/公园+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "laboratory@3d_animation/实验室+3d动漫风",
+      "scene_type": "laboratory",
+      "style": "3d_animation",
+      "variant": "实验室+3d动漫风",
+      "name": "实验室+3d动漫风",
+      "label": "实验室+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/07-实验室",
+      "views": {
+        "front": {
+          "image": "images/实验室+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/实验室+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/实验室+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/实验室+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "corridor@3d_animation/教学楼走廊+3d动漫风",
+      "scene_type": "corridor",
+      "style": "3d_animation",
+      "variant": "教学楼走廊+3d动漫风",
+      "name": "教学楼走廊+3d动漫风",
+      "label": "教学楼走廊+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/08-教学楼走廊",
+      "views": {
+        "front": {
+          "image": "images/教学楼走廊+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/教学楼走廊+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/教学楼走廊+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/教学楼走廊+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "stage@3d_animation/舞台+3d动漫风",
+      "scene_type": "stage",
+      "style": "3d_animation",
+      "variant": "舞台+3d动漫风",
+      "name": "舞台+3d动漫风",
+      "label": "舞台+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/09-舞台",
+      "views": {
+        "front": {
+          "image": "images/舞台+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/舞台+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/舞台+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/舞台+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "canteen@3d_animation/餐厅+3d动漫风",
+      "scene_type": "canteen",
+      "style": "3d_animation",
+      "variant": "餐厅+3d动漫风",
+      "name": "餐厅+3d动漫风",
+      "label": "餐厅+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/10-餐厅",
+      "views": {
+        "front": {
+          "image": "images/餐厅+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/餐厅+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/餐厅+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/餐厅+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "living_room@3d_animation/客厅+3d动漫风",
+      "scene_type": "living_room",
+      "style": "3d_animation",
+      "variant": "客厅+3d动漫风",
+      "name": "客厅+3d动漫风",
+      "label": "客厅+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/11-客厅",
+      "views": {
+        "front": {
+          "image": "images/客厅+3d动漫风/01-正面.png",
+          "angle": "正视图（主视，面向主要活动区）"
+        },
+        "left": {
+          "image": "images/客厅+3d动漫风/03-左侧面.png",
+          "angle": "左视图（正视图左旋 90°）"
+        },
+        "right": {
+          "image": "images/客厅+3d动漫风/04-右侧面.png",
+          "angle": "右视图（正视图右旋 90°）"
+        },
+        "back": {
+          "image": "images/客厅+3d动漫风/02-反面.png",
+          "angle": "反视图（正视图对面 180°）"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    },
+    {
+      "atlas_id": "classroom@3d_animation/教室（暖阳版）+3d动漫风",
+      "scene_type": "classroom",
+      "style": "3d_animation",
+      "variant": "教室（暖阳版）+3d动漫风",
+      "name": "教室（暖阳版）+3d动漫风",
+      "label": "教室（暖阳版）+3d动漫风",
+      "default": false,
+      "status": "ready",
+      "source": "import:教室-3D温暖画风",
+      "framing_seats": {
+        "door_desk": {
+          "label": "靠门课桌",
+          "aliases": ["靠门课桌", "靠门的课桌", "靠门座位", "门边课桌"],
+          "upper_anchor": "door_desk_upper",
+          "floor_anchor": "door_desk_floor"
+        },
+        "window_desk": {
+          "label": "靠窗课桌",
+          "aliases": ["靠窗课桌", "靠窗的课桌", "靠窗座位", "窗边课桌"],
+          "upper_anchor": "window_desk_upper",
+          "floor_anchor": "window_desk_floor"
+        }
+      },
+      "framing_aliases": {
+        "blackboard": ["黑板"],
+        "podium": ["讲台", "讲桌"],
+        "desks": ["课桌", "桌椅", "学生席", "学生桌", "两桌"],
+        "door": ["蓝门", "门墙", "门口", "教室门", "门内侧"],
+        "windows": ["窗户", "窗墙"],
+        "clock": ["挂钟", "时钟"],
+        "floor": ["前景地面", "前景留空", "空地", "过道", "讲台前地面"]
+      },
+      "views": {
+        "front": {
+          "image": "images/教室（暖阳版）+3d动漫风/01-正面.png",
+          "angle": "从教室后方平视黑板：绿色黑板与挂钟居中，木讲台在黑板正前方。全教室只有两套学生桌椅，面朝讲台并排摆放，左边靠窗、右边靠蓝门，中间留过道。正面视野内右墙可见一扇蓝门。窗光从左侧照入木地板。",
+          "framing_anchors": {
+            "blackboard": [0.28, 0.20, 0.75, 0.53],
+            "podium": [0.39, 0.49, 0.64, 0.82],
+            "desks": [0.22, 0.61, 0.79, 1],
+            "window_desk_upper": [0.24, 0.63, 0.39, 0.84],
+            "door_desk_upper": [0.60, 0.63, 0.75, 0.84],
+            "door": [0.91, 0.21, 0.99, 0.73],
+            "windows": [0, 0.02, 0.17, 0.57],
+            "clock": [0.47, 0.07, 0.56, 0.21],
+            "floor": [0.42, 0.74, 0.58, 1]
+          }
+        },
+        "left": {
+          "image": "images/教室（暖阳版）+3d动漫风/03-左侧面.png",
+          "angle": "从门侧平视对面的窗墙，黑板和讲台在画面右边。只保留图中的两套木课桌与蓝椅，侧向看两桌一近一远。窗光由窗墙斜射。",
+          "framing_anchors": {
+            "blackboard": [0.81, 0.19, 1, 0.63],
+            "blackboard_left": [0.78, 0.23, 0.86, 0.51],
+            "podium": [0.51, 0.50, 0.72, 0.95],
+            "desks": [0.15, 0.54, 0.40, 1],
+            "window_desk": [0.25, 0.48, 0.40, 0.88],
+            "windows": [0.08, 0.12, 0.78, 0.56],
+            "clock": [0.84, 0.01, 0.91, 0.22],
+            "floor": [0.43, 0.72, 0.53, 1]
+          }
+        },
+        "right": {
+          "image": "images/教室（暖阳版）+3d动漫风/04-右侧面.png",
+          "angle": "从窗侧平视对面的门墙，黑板与讲台在画面左边。门墙有两扇蓝门，进教室使用靠讲台的那扇。只保留图中的两套木课桌与蓝椅。",
+          "framing_anchors": {
+            "blackboard": [0.04, 0.12, 0.24, 0.64],
+            "podium": [0.16, 0.45, 0.36, 0.93],
+            "desks": [0.64, 0.52, 0.91, 0.95],
+            "door_desk_upper": [0.75, 0.54, 0.82, 0.77],
+            "window_desk_upper": [0.83, 0.59, 0.92, 0.85],
+            "door": [0.35, 0.29, 0.96, 0.75],
+            "entry_door": [0.35, 0.27, 0.49, 0.77],
+            "clock": [0.12, 0.01, 0.18, 0.24],
+            "floor": [0.43, 0.70, 0.61, 1]
+          }
+        },
+        "back": {
+          "image": "images/教室（暖阳版）+3d动漫风/02-反面.png",
+          "angle": "从讲台朝教室后墙平视：前缘是讲台，正前方并排两套木课桌与蓝椅，后墙留白，左侧为门墙，右侧为窗墙。全室共两套学生桌椅。",
+          "framing_faces": {
+            "angle": "从讲台侧平视教室后方，可以看清面朝讲台的学生正脸",
+            "background": "教室后墙与原有光影"
+          },
+          "framing_anchors": {
+            "podium": [0.06, 0.89, 0.84, 1],
+            "desks": [0.21, 0.55, 0.79, 0.94],
+            "door_desk_upper": [0.225, 0.36, 0.435, 0.675],
+            "door_desk_floor": [0.25, 0.74, 0.40, 0.88],
+            "window_desk_upper": [0.565, 0.36, 0.775, 0.675],
+            "window_desk_floor": [0.59, 0.74, 0.77, 0.88],
+            "door": [0.04, 0.21, 0.14, 0.81],
+            "windows": [0.90, 0.02, 1, 0.59],
+            "floor": [0.46, 0.69, 0.57, 0.90]
+          }
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风"
+    }
+  ]
+}

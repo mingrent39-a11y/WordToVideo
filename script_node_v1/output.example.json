@@ -1,0 +1,39 @@
+{
+  "script_outline": "上午，Noah 在教室里把自己的猫画藏在身后，请门外的 Amy 根据提示猜画里是什么。Noah 说：“It has whiskers.” Amy 在门外回答：“Is it a cat?” Noah 翻过画纸确认她猜对了，画仍留在 Noah 手里。第二天，两人在同一间教室把这张画贴到墙上。",
+  "scenes": [
+    {
+      "id": "scene_001",
+      "location": { "id": "classroom", "name": "小学教室" },
+      "script": "上午，Noah 站在教室门内，把画纸藏在背后朝门外笑着提示：“It has whiskers.” 门外传来 Amy 好奇的回答：“Is it a cat?” Noah 笑着把画纸从背后拿出来，翻到画着橘猫的一面展示给门外的 Amy，随后将画纸稳稳拿在手里。",
+      "spatial_context": "小学教室门边，Noah 站在门内，Amy 站在教室门外，画纸起初藏在 Noah 身后。",
+      "characters": [
+        { "id": "noah", "appearance": "棕色短发、圆脸、穿浅蓝色条纹短袖的男孩" },
+        { "id": "amy", "appearance": "齐肩黑直发配红色发卡、穿米白针织开衫的女孩" }
+      ],
+      "props": [
+        { "id": "cat_drawing", "name": "猫画", "appearance": "白色A4画纸，正面蜡笔画着长胡须橘猫，背面空白" }
+      ],
+      "locked_dialogue": [
+        { "speaker": "noah", "line": "It has whiskers." },
+        { "speaker": "amy", "line": "Is it a cat?" }
+      ],
+      "target_duration_range": { "min_sec": 22, "max_sec": 34 }
+    },
+    {
+      "id": "scene_002",
+      "location": { "id": "classroom", "name": "小学教室" },
+      "script": "第二天，Noah 与 Amy 并排站在教室展示墙边。Noah 双手托着那张猫画，让画着橘猫的一面朝外贴近墙面。Amy 撕下一段胶带贴在画纸上沿压平，Noah 轻轻松手，猫画稳稳留在墙上。",
+      "spatial_context": "小学教室展示墙边，Noah 与 Amy 并排面向墙壁，猫画起初在 Noah 手中。",
+      "characters": [
+        { "id": "noah", "appearance": "棕色短发、圆脸、穿浅蓝色条纹短袖的男孩" },
+        { "id": "amy", "appearance": "齐肩黑直发配红色发卡、穿米白针织开衫的女孩" }
+      ],
+      "props": [
+        { "id": "cat_drawing", "name": "猫画", "appearance": "白色A4画纸，正面蜡笔画着长胡须橘猫，背面空白" },
+        { "id": "tape", "name": "透明胶带", "appearance": "一卷半透明文具胶带" }
+      ],
+      "locked_dialogue": [],
+      "target_duration_range": { "min_sec": 18, "max_sec": 26 }
+    }
+  ]
+}

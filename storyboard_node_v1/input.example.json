@@ -1,0 +1,49 @@
+{
+  "script_outline": "校园接力训练中，棕发男孩在跑道上边喊加油边跨过栏杆继续向前跑。",
+  "scene_script": "棕发男孩跑近跨栏并大喊\"Go!\"，随即跨过第一个跨栏，落地后继续向前跑。",
+  "scene_id": "scene_1",
+  "location": {
+    "id": "school_track",
+    "name": "校园操场跑道"
+  },
+  "spatial_context": "校园操场直跑道上，第一个跨栏横在跑道中段，男孩从起跑侧向跨栏跑来。",
+  "direction_spec": {
+    "camera_feel": {
+      "label": "轻快清晰的校园运动镜头",
+      "details": "动作主体居中清楚，跟拍平稳，不做复杂炫技运镜"
+    },
+    "target_duration_range": {
+      "min_sec": 5,
+      "max_sec": 8
+    }
+  },
+  "action_sequence": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 2,
+      "action": "棕发男孩跑近第一个跨栏并向前挥拳呐喊",
+      "speaker": "boy_brown",
+      "line": "Go!",
+      "props": "第一个跨栏",
+      "characters": [{ "id": "boy_brown", "appearance": "棕发男孩" }]
+    },
+    {
+      "start_seconds": 2,
+      "end_seconds": 4,
+      "action": "棕发男孩跨过第一个跨栏",
+      "speaker": "",
+      "line": "",
+      "props": "第一个跨栏",
+      "characters": [{ "id": "boy_brown", "appearance": "棕发男孩" }]
+    },
+    {
+      "start_seconds": 4,
+      "end_seconds": 6,
+      "action": "棕发男孩继续向前跑",
+      "speaker": "",
+      "line": "",
+      "props": "",
+      "characters": [{ "id": "boy_brown", "appearance": "棕发男孩" }]
+    }
+  ]
+}

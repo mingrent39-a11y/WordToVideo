@@ -1,0 +1,9 @@
+{
+  "name": "keyframe-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "undici": "7.25.0"
+  }
+}

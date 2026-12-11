@@ -1,0 +1,28 @@
+{
+  "script_outline": "两名男孩在校园跑道进行接力训练，棕发男孩跨栏后将接力棒交给黑发男孩。",
+  "scene": {
+    "id": "scene_001",
+    "location": {
+      "id": "school_track",
+      "name": "校园操场跑道"
+    },
+    "script": "棕发男孩手持接力棒沿跑道向前跑并喊道：\"Ready?\" 黑发男孩在跨栏前方等待并点头回应。棕发男孩抬腿跨过黄色跨栏落地靠近，将接力棒交给黑发男孩，黑发男孩接稳后喊：\"Got it!\"",
+    "characters": [
+      { "id": "boy_brown", "appearance": "棕色短发、圆脸，身材偏瘦，穿白色运动上衣和蓝色运动短裤。" },
+      { "id": "boy_black", "appearance": "黑色短发、椭圆脸，身材中等，穿红色运动上衣和黑色运动短裤。" }
+    ],
+    "props": [
+      { "id": "relay_baton", "name": "接力棒", "appearance": "银色铝制接力棒" },
+      { "id": "yellow_hurdle", "name": "黄色跨栏", "appearance": "标准黄色塑胶跨栏" }
+    ],
+    "spatial_context": "校园操场直跑道上，黄色跨栏位于跑道中段，棕发男孩在跨栏后方起跑，黑发男孩在跨栏前方等待。",
+    "locked_dialogue": [
+      { "speaker": "boy_brown", "line": "Ready?" },
+      { "speaker": "boy_black", "line": "Got it!" }
+    ],
+    "target_duration_range": {
+      "min_sec": 6,
+      "max_sec": 10
+    }
+  }
+}
